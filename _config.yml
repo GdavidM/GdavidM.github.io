@@ -1,0 +1,14 @@
+title: David Motoche
+description: Portafolio académico de David Motoche, estudiante de Ciencias de la Computación en la UEES.
+lang: es
+timezone: America/Guayaquil
+github_usuario: GdavidM
+plugins:
+  - jekyll-optional-front-matter
+  - jekyll-readme-index
+  - jekyll-titles-from-headings
+readme_index:
+  remove_originals: true
+defaults:
+  - scope: { path: "" }
+    values: { layout: default }

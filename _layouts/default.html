@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.url == "/" %}Portafolio académico de David Motoche{% else %}{{ page.title }} · David Motoche{% endif %}</title>
+<meta name="description" content="{{ site.description }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@700&display=swap">
+<link rel="stylesheet" href="/assets/estilo.css">
+</head>
+<body>
+<header class="nav">
+  <a class="logo" href="/">david<span>.</span>motoche</a>
+  <nav><a href="/#materias">Materias</a><a href="/#fuera">Fuera de la universidad</a></nav>
+  <a class="boton" href="https://github.com/{{ site.github_usuario }}">GitHub ↗</a>
+</header>
+<main>
+{%- if page.url == "/" -%}
+{%- comment -%} El README se divide por sus títulos: cada ## es una sección y cada ### un proyecto. {%- endcomment -%}
+{%- assign secciones = content | split: "<h2" -%}
+<section class="hero">{{ secciones[0] }}
+<p class="acciones"><a class="boton lleno" href="#materias">Ver materias ↓</a><a class="boton" href="https://github.com/{{ site.github_usuario }}">Perfil de GitHub ↗</a></p></section>
+{%- for s in secciones offset: 1 -%}
+{%- assign bloques = s | split: "<h3" -%}
+{%- if forloop.last -%}{%- assign clase = "fuera" -%}{%- else -%}{%- assign clase = "materia" -%}{%- endif -%}
+<section class="{{ clase }}"{% if forloop.last %} id="fuera"{% elsif forloop.first %} id="materias"{% endif %}>
+{%- assign titulo = bloques[0] -%}
+{%- if titulo contains " - " -%}{%- assign titulo = titulo | replace_first: '">', '"><span class="periodo">Periodo ' | replace_first: " - ", "</span>" -%}{%- endif -%}
+<div class="cabecera"><h2{{ titulo }}</div>
+<div class="lista">{% for b in bloques offset: 1 %}<article><h3{{ b }}</article>{% endfor %}</div>
+</section>
+{%- endfor -%}
+{%- else -%}
+{%- assign ruta = page.path | split: "/" -%}
+{%- assign bloques = content | split: "<h2" -%}
+<section class="interior{% if bloques.size == 1 %} ficha{% endif %}">
+<p class="ruta"><a href="/">Inicio</a> / {% if ruta.size > 2 %}<a href="../">{{ ruta[0] }}</a> / <span>{{ ruta[1] }}</span>{% else %}<span>{{ ruta[0] }}</span>{% endif %}</p>
+{{ bloques[0] }}
+{% if bloques.size > 1 %}<div class="tarjetas">{% for b in bloques offset: 1 %}<article><h2{{ b }}</article>{% endfor %}</div>{% endif %}
+</section>
+{%- endif -%}
+</main>
+<footer><span>© {{ site.time | date: "%Y" }} David Motoche</span><span>Actualizado: {{ site.time | date: "%Y-%m-%d" }}</span></footer>
+</body>
+</html>
